@@ -100,14 +100,15 @@ Table of Contents
      Normative References
      Informative References
    Appendix A.  Examples of Network Incident Format Representation
-     A.1.  Network Incident Correlated with Specific Network Topology
+     A.1.  llustrative Alarm Type YANG Module
+     A.2.  Network Incident Correlated with Specific Network Topology
            and the Network Service
-     A.2.  JSON Example on Incident Notifications
-     A.3.  Network Incident Correlated with Trouble Tickets
-     A.4.  Intent Based Networking with Incident Diagnosis Task List
-     A.5.  Multi-Domain Fault Demarcation with Network Incident
+     A.3.  JSON Example on Incident Notifications
+     A.4.  Network Incident Correlated with Trouble Tickets
+     A.5.  Intent Based Networking with Incident Diagnosis Task List
+     A.6.  Multi-Domain Fault Demarcation with Network Incident
            Management
-     A.6.  Service Complaint triggered Network Diagnosis
+     A.7.  Service Complaint triggered Network Diagnosis
    Appendix B.  Changes between Revisions
    Contributors
    Authors' Addresses
@@ -2778,7 +2779,44 @@ Informative References
 
 Appendix A.  Examples of Network Incident Format Representation
 
-A.1.  Network Incident Correlated with Specific Network Topology and the
+A.1.  llustrative Alarm Type YANG Module
+
+   To allow validation of the JSON instance examples in this appendix
+   using tools such as yanglint, the following non-normative example
+   YANG module defines a concrete alarm-type-id identity (link-down-
+   event) derived from the abstract al:alarm-type-id base identity
+   defined in [RFC8632]:
+
+   module example-incident-alarms {
+     yang-version 1.1;
+     namespace "urn:example:incident-alarms";
+     prefix ex-al;
+
+     import ietf-alarms {
+       prefix al;
+       reference
+         "RFC 8632: A YANG Data Model for Alarm Management";
+     }
+
+     organization
+       "IETF NMOP Working Group";
+     description
+       "Illustrative YANG module defining an example alarm-type-id
+        identity used in Appendix A validation examples.";
+
+     revision 2026-12-12 {
+       description
+         "Initial example module.";
+     }
+
+     identity link-down-event {
+       base al:alarm-type-id;
+       description
+         "Example alarm type indicating a link-down event.";
+     }
+   }
+
+A.2.  Network Incident Correlated with Specific Network Topology and the
       Network Service
 
    In this example, we show a network incident that are associated with
@@ -2869,7 +2907,7 @@ A.1.  Network Incident Correlated with Specific Network Topology and the
      }
    }
 
-A.2.  JSON Example on Incident Notifications
+A.3.  JSON Example on Incident Notifications
 
    In this example, we show an example of the Incident notification in
    JSON encoding for the incident base model.
@@ -2951,7 +2989,7 @@ A.2.  JSON Example on Incident Notifications
      }
    }
 
-A.3.  Network Incident Correlated with Trouble Tickets
+A.4.  Network Incident Correlated with Trouble Tickets
 
    In this document, the objective of the Incident Management is to
    identify Probable Root Causes and reduce duplicated tickets.
@@ -3024,7 +3062,7 @@ A.3.  Network Incident Correlated with Trouble Tickets
     +--
    ...
 
-A.4.  Intent Based Networking with Incident Diagnosis Task List
+A.5.  Intent Based Networking with Incident Diagnosis Task List
 
    In this document, the incident-diagnosis RPC defined in "ietf-
    incident" module can be used to identify Probable Root Causes; and an
@@ -3148,7 +3186,7 @@ A.4.  Intent Based Networking with Incident Diagnosis Task List
    OSS system upon diagnosis task completes and outputs repair
    suggestion.
 
-A.5.  Multi-Domain Fault Demarcation with Network Incident Management
+A.6.  Multi-Domain Fault Demarcation with Network Incident Management
 
    Take multi-domain fault demarcation as an example, when both base
    station incident in the RAN network and Network Link incident in the
@@ -3201,7 +3239,7 @@ A.5.  Multi-Domain Fault Demarcation with Network Incident Management
 
                  Figure 10: Multi-Domain Fault Demarcation
 
-A.6.  Service Complaint triggered Network Diagnosis
+A.7.  Service Complaint triggered Network Diagnosis
 
                                            Customer
                                            Complaint
