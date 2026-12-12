@@ -1156,26 +1156,33 @@ by authorized users.
 
 Some of the RPC operations in this YANG module may be considered
 sensitive or vulnerable in some network environments.  It is thus
-important to control access to these operations.  These are the
+important to control access to these operations. Therefore nacm:default-deny-all
+has been set on the incident-diagnose and incident-resolve RPCs. These are the
 operations and their sensitivity/vulnerability:
 
-"incident-diagnose": This RPC operation performs network incident
-diagnosis and Probable Root Cause locating. If a malicious or buggy client
-performs an unexpectedly large number of this operation, the result
-might be an excessive use of system resources {{?RFC9940}}
-on the server side as well as network resources.  Servers MUST
-ensure they have sufficient resources to fulfill this request; otherwise,
-they can choose to block the connection (e.g., block abusive IP address)
-to this client and/or reject the request using rpc errors defined in
-section 7.6.
+"incident-diagnose": This RPC operation is used to diagnose a network incident.
+Because diagnostic actions may involve active probing (such as test packet
+injection, per Section 7.4) that can affect running network services (Section 5.2),
+an unauthorized or buggy client invoking this RPC could degrade service performance
+or cause a network outage. Furthermore, if a malicious or buggy client performs an
+unexpectedly large number of requests, it could cause excessive consumption of
+system and network resources. To mitigate these risks, this RPC is marked with
+nacm:default-deny-all {{!RFC8341}} so that only explicitly authorized clients can
+invoke it. If a server lacks sufficient resources to fulfill a request, it may
+reject the request using the RPC error mechanisms defined in Section 7.6 without
+compromising the security of data at rest on the server.
 
-"incident-resolve": This RPC operation is used to resolve the network
-incident. If a malicious or buggy client performs an unexpectedly large
-number of this operation, the result might be an excessive use of system
-resources on the server side as well as network resources.  Servers MUST
-ensure they have sufficient resources to fulfill this request;
-otherwise, they can choose to reject the request without compromise on security of
-data-at-rest in the server.
+"incident-resolve": This RPC operation is used to resolve a network incident.
+Because resolution actions may involve rerouting traffic, modifying configurations,
+(Section 5.3), an unauthorized or buggy client invoking this RPC could disrupt
+active traffic and cause a network outage. Additionally, an unexpectedly large
+number of requests from a malicious or buggy client could result in excessive
+consumption of system and network resources. To mitigate these risks, this
+RPC is marked with nacm:default-deny-all {{!RFC8341}} so that only explicitly
+authorized clients can invoke it. If a server lacks sufficient resources to
+fulfill a request, it may reject the request using the RPC error mechanisms
+defined in Section 7.6 without compromising the security of data at rest on
+the server.
 
 "incident-acknowledge": This RPC operation is used to confirm the incident
 to ensure that the client knows the incident. If a malicious or buggy client
