@@ -1587,6 +1587,17 @@ to diagnose the Probable Root Cause of the fault and provide repair suggestions.
 NOTE TO THE RFC-EDITOR: Please remove this appendix before publication
 
   v20 - v21
+  
+  * Align with Security Consideration Template
+
+  * Removed hardcoded section nummber pointing to anomaly related I-Ds
+
+  * Support Multi-Incident RPC Atomicity & Error Handling in section 7.6 and section 8
+
+  * Clarify why ack-status is only applied to acknowledge RPC
+
+  * Inicide-no uniqueness scope clarification
+
   v19 - v20
 
   * Some Editorial changes based on mailing list comments
