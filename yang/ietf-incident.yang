@@ -333,8 +333,7 @@ module ietf-incident {
     base diagnose-error;
     base resolve-error;
     description
-      "The incident is triggered when the incident does not
-       exist in the datastore and a Client performs the RPCs.";
+      "The referenced incident does not exist.";
   }
 
   identity probable-cause-unlocated {
