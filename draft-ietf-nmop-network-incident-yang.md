@@ -503,8 +503,8 @@ out the correlations of them, if the correlations match the network incident
 rules, network incident is identified, and reported to the client.
 If the network incident is repeated many times, the problem needs to be
 raised based on the incident and the operator's policy.
-Service Impact Assessment SHOULD be performed if a network incident is identified,
-and the content of network incident SHOULD be updated if impacted network
+Service Impact Assessment should be performed if a network incident is identified,
+and the content of network incident should be updated if impacted network
 services are detected.
 
 AI/ML may be used to identify the network incident.  Expert system and online
@@ -598,7 +598,7 @@ Incident Client may diagnose the incident to determine the Probable Root Cause.
 Some diagnosis operations may affect the running network services.  The
 Incident Client can choose not to perform that diagnosis operation after
 determining the impact is not trivial.  The Incident Server can also perform
-self-diagnosis.  However, the self-diagnosis MUST NOT affect the running
+self-diagnosis.  However, the self-diagnosis must not affect the running
 network services.  Possible diagnosis methods include link reachability
 detection, link quality detection, alarm/log analysis, and short-term
 fine-grained monitoring of network quality metrics, etc.
@@ -611,7 +611,7 @@ incident by invoking other functions, such as routing calculation function,
 configuration function, dispatching a ticket or asking the server to resolve it.
 Generally, the Incident Client would attempt to directly resolve the Probable
 Root Cause.  If the Probable Root Cause cannot be resolved, an alternative
-solution SHOULD be sought.  For example, if a network incident caused by a
+solution should be sought.  For example, if a network incident caused by a
 physical component failure and cannot be automatically resolved, the standby
 link can be used to bypass the faulty component.
 
@@ -630,7 +630,7 @@ after determining the impact is not trivial.
 
 An 'incident-no' is used as an identifier of an incident instance, if
 an incident instance is identified, a new 'incident-no' is created.
-The 'incident-no' MUST be unique in the whole Incident Management
+The 'incident-no' must be unique in the whole Incident Management
 System/server.
 
 ## The Incident Lifecycle
@@ -661,7 +661,7 @@ Operators can act upon network incident with network incident RPCs. From an oper
 perspective, the lifecycle of a network incident instance includes 'acknowledged',
 'diagnosed', and 'resolved'.
 
-When a network incident instance is generated, the operator SHOULD acknowledge the
+When a network incident instance is generated, the operator should acknowledge the
 network incident with 'incident-acknowledge' RPC. And then the operator attempts to
 diagnose the network incident with 'incident-diagnose' RPC (for example, find out the
 Probable Root Cause and affected components). Diagnosis is not mandatory. If the Probable
@@ -829,16 +829,16 @@ process, a notification update will be triggered.
 
 ## RPC Failure
 
-If the RPC fails, the RPC error response MUST indicate the reason for the
-failure. The structures defined in this document MUST encode specific errors
+If the RPC fails, the RPC error response must indicate the reason for the
+failure. The structures defined in this document must encode specific errors
 and be inserted in the error response to indicate the reason for the failure.
 
 Each of the RPCs (incident-acknowledge, incident-diagnose, and incident-resolve)
-accepts a leaf-list of one or more incident-no values. These operations MUST be
+accepts a leaf-list of one or more incident-no values. These operations must be
 executed atomically: if the operation fails for one or more referenced incidents
 (for example, due to incident-not-found or invalid-incident-state), the server
-MUST NOT modify the state of any incident in the request and MUST reject the entire
-RPC. When an RPC is rejected, the server MUST return an rpc-error element in NETCONF
+must NOT modify the state of any incident in the request and must reject the entire
+RPC. When an RPC is rejected, the server must return an rpc-error element in NETCONF
 ({{?RFC6241}}, Section 4.3) or an error entry in the errors array in RESTCONF
 ({{?RFC8040}}, Section 7.1) for each failed incident-no in the input list (so
 that more than one error entry may be returned if multiple incidents fail
@@ -1114,7 +1114,7 @@ the IETF in its decision processes in progressing drafts to RFCs.
 Please note that the listing of any individual implementation here
 does not imply endorsement by the IETF.  Furthermore, no effort has
 been spent to verify the information presented here that was supplied
-by IETF contributors.  This is not intended as, and MUST NOT be
+by IETF contributors.  This is not intended as, and must NOT be
 construed to be, a catalog of available implementations or their
 features.  Readers are advised to note that other implementations may
 exist.
