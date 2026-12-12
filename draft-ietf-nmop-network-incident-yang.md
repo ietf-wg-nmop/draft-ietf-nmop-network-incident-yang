@@ -1587,7 +1587,7 @@ to diagnose the Probable Root Cause of the fault and provide repair suggestions.
 NOTE TO THE RFC-EDITOR: Please remove this appendix before publication
 
   v20 - v21
-  
+
   * Align with Security Consideration Template
 
   * Removed hardcoded section nummber pointing to anomaly related I-Ds
