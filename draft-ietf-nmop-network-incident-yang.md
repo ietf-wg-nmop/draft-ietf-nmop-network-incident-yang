@@ -1552,7 +1552,7 @@ to diagnose the Probable Root Cause of the fault and provide repair suggestions.
 # Changes between Revisions
 
 NOTE TO THE RFC-EDITOR: Please remove this appendix before publication
-  
+
   v20 - v21
   v19 - v20
 
