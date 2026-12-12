@@ -21,8 +21,8 @@
         "sources": {
           "source": [
             {
-              "node-ref": "example:D1",
               "network-ref": "example:L2-topo",
+              "node-ref": "example:D1",
               "resource": [
                 {
                   "name": "7985e01a-5aad-11ea-b214-286ed488cf99"
@@ -34,14 +34,14 @@
         "probable-causes": {
           "probable-cause": [
             {
-              "node-ref": "example:D1",
               "network-ref": "example:L2-topo",
+              "node-ref": "example:D1",
               "cause-name": "ietf-incident:loss-of-signal",
               "detail": "Feeder fiber loss: connector dirty or bent.",
               "resource": [
                 {
                   "name": "7985e01a-5aad-11ea-b214-286ed488cf99",
-                  "cause-name": "ietf-incident:interface-hardware-failure",
+                  "cause-name": "ietf-incident:loss-of-signal",
                   "detail": "Frame=0, Slot=6, Port=7, ODF=ODF001"
                 }
               ]
