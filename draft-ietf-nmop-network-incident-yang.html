@@ -1354,8 +1354,8 @@ orders of magnitude) with the growth of service types and complexity
 and greatly overwhelm OSS platforms <span>[<a href="#TMF724A" class="cite xref">TMF724A</a>]</span>; with existing known dependency
 relationships between metric, alarm, and events at each layer (e.g., packet
 layer or optical layer), it is possible to compress series of alarms
-(see Section 3.5.3 of <span>[<a href="#RFC8632" class="cite xref">RFC8632</a>]</span>) into fewer network incidents and there are
-many solutions in the market when this document was written that essentially do this to some degree.
+(see Section 3.5.3 of <span>[<a href="#RFC8632" class="cite xref">RFC8632</a>]</span>) into fewer network incidents and some
+existing products have already done this to some degree.
 However, conventional solutions such as data compression are time-consuming
 and labor-intensive, usually rely on maintenance engineers' experience for data
 analysis, which, in many cases, result in low processing efficiency, inaccurate
@@ -1533,6 +1533,7 @@ event, but is not the Probable Root Cause.<a href="#section-2-5.20.1" class="pil
 </dd>
       <dd class="break"></dd>
 </dl>
+<p id="section-2-6">Various examples in this document contain long lines that may be folded, as described in <span>[<a href="#RFC8792" class="cite xref">RFC8792</a>]</span>.<a href="#section-2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sample-use-cases">
@@ -4039,6 +4040,10 @@ Dikshit Saumya for their valuable comments and great input to this work.<a href=
         <dd>
 <span class="refAuthor">Clemm, A.</span> and <span class="refAuthor">E. Voit</span>, <span class="refTitle">"Subscription to YANG Notifications for Datastore Updates"</span>, <span class="seriesInfo">RFC 8641</span>, <span class="seriesInfo">DOI 10.17487/RFC8641</span>, <time datetime="2019-09" class="refDate">September 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8641">https://www.rfc-editor.org/rfc/rfc8641</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8792">[RFC8792]</dt>
+        <dd>
+<span class="refAuthor">Watsen, K.</span>, <span class="refAuthor">Auerswald, E.</span>, <span class="refAuthor">Farrel, A.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Handling Long Lines in Content of Internet-Drafts and RFCs"</span>, <span class="seriesInfo">RFC 8792</span>, <span class="seriesInfo">DOI 10.17487/RFC8792</span>, <time datetime="2020-06" class="refDate">June 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8792">https://www.rfc-editor.org/rfc/rfc8792</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8969">[RFC8969]</dt>
         <dd>
 <span class="refAuthor">Wu, Q., Ed.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, <span class="refAuthor">Lopez, D.</span>, <span class="refAuthor">Xie, C.</span>, and <span class="refAuthor">L. Geng</span>, <span class="refTitle">"A Framework for Automating Service and Network Management with YANG"</span>, <span class="seriesInfo">RFC 8969</span>, <span class="seriesInfo">DOI 10.17487/RFC8969</span>, <time datetime="2021-01" class="refDate">January 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8969">https://www.rfc-editor.org/rfc/rfc8969</a>&gt;</span>. </dd>
@@ -4097,86 +4102,8 @@ Dikshit Saumya for their valuable comments and great input to this work.<a href=
 <p id="appendix-A.1-1">In this example, we show a network incident that are associated with the
 service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
 and the domain 'PTN'. The Probable Root Cause is also analysed.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.1-2">
+<div class="lang-json sourcecode" id="appendix-A.1-2">
 <pre>
-{
-  "ietf-incident:incidents": {
-    "incident": [
-      {
-        "name": "line fault",
-        "type": "ietf-incident:problem",
-        "incident-qualifier": "line fault",
-        "incident-no": 56433218,
-        "service-instance": [
-          "optical-svc-A"
-        ],
-        "domain": "ietf-incident:ptn",
-        "priority": "critical",
-        "occur-time": "2026-03-10T04:01:12Z",
-        "clear-time": "2026-03-10T06:01:12Z",
-        "ack-time": "2026-03-10T05:01:12Z",
-        "last-updated": "2026-03-10T05:31:12Z",
-        "status": "cleared",
-        "ack-status": "acknowledged",
-        "category": "ietf-incident:network",
-        "sources": {
-          "source": [
-            {
-              "node-ref": "example:D1",
-              "network-ref": "example:L2-topo",
-              "resource": [
-                {
-                  "name": "7985e01a-5aad-11ea-b214-286ed488cf99"
-                }
-              ]
-            }
-          ]
-        },
-        "probable-causes": {
-          "probable-cause": [
-            {
-              "node-ref": "example:D1",
-              "network-ref": "example:L2-topo",
-              "cause-name": "ietf-incident:loss-of-signal",
-              "detail": "Feeder fiber loss: connector dirty or bent.",
-              "resource": [
-                {
-                  "name": "7985e01a-5aad-11ea-b214-286ed488cf99",
-                  "cause-name": "ietf-incident:interface-hardware-failure",
-                  "detail": "Frame=0, Slot=6, Port=7, ODF=ODF001"
-                }
-              ]
-            }
-          ]
-        },
-        "probable-events": {
-          "probable-event": [
-            {
-              "event-id": "8921834",
-              "type": "ietf-incident:alarm"
-            }
-          ]
-        },
-        "events": {
-          "event": [
-            {
-              "event-id": "8921832",
-              "type": "ietf-incident:alarm"
-            },
-            {
-              "event-id": "8921833",
-              "type": "ietf-incident:alarm"
-            },
-            {
-              "event-id": "8921834",
-              "type": "ietf-incident:alarm"
-            }
-          ]
-        }
-      }
-    ]
-  }
-}
 </pre><a href="#appendix-A.1-2" class="pilcrow">¶</a>
 </div>
 </section>
@@ -4188,79 +4115,8 @@ and the domain 'PTN'. The Probable Root Cause is also analysed.<a href="#appendi
         </h3>
 <p id="appendix-A.2-1">In this example, we show an example of the Incident notification in
 JSON encoding for the incident base model.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.2-2">
+<div class="lang-json sourcecode" id="appendix-A.2-2">
 <pre>
-{
-  "ietf-incident:incident-notification": {
-    "incident-no": 98765,
-    "name": "Link Failure Core Router",
-    "type": "ietf-incident:problem",
-    "incident-qualifier": "interface-down",
-    "service-instance": [
-      "srv-mpls-vpn-01",
-      "srv-voip-05"
-    ],
-    "domain": "ietf-incident:transport",
-    "priority": "critical",
-    "status": "raised",
-    "ack-status": "unacknowledged",
-    "category": "ietf-incident:network",
-    "detail": "Interface GigabitEthernet0/0/1 reports a Link Down state due to loss of signal.",
-    "resolve-advice": "Check physical fiber connections and optics transceiver at local node.",
-    "sources": {
-      "source": [
-        {
-          "node-ref": "router-core-01",
-          "network-ref": "backbone-east",
-          "resource": [
-            {
-              "name": "GigabitEthernet0/0/1"
-            }
-          ]
-        }
-      ]
-    },
-    "probable-causes": {
-      "probable-cause": [
-        {
-          "node-ref": "router-core-01",
-          "network-ref": "backbone-east",
-          "resource": [
-            {
-              "name": "GigabitEthernet0/0/1",
-              "cause-name": "ietf-incident:loss-of-signal",
-              "detail": "Laser rx power below operational threshold."
-            }
-          ],
-          "cause-name": "ietf-incident:interface-hardware-failure",
-          "detail": "SFP module may need replacement."
-        }
-      ]
-    },
-    "probable-events": {
-      "probable-event": [
-        {
-          "type": "ietf-incident:alarm",
-          "event-id": "AL-55443"
-        }
-      ]
-    },
-    "events": {
-      "event": [
-        {
-          "type": "ietf-incident:alarm",
-          "event-id": "AL-55443",
-          "alarm": {
-            "resource": "GigabitEthernet0/0/1",
-            "alarm-type-id": "example-alarms:link-down-event",
-            "alarm-type-qualifier": "port-failure"
-          }
-        }
-      ]
-    },
-    "time": "2026-09-12T08:47:00Z"
-  }
-}
 </pre><a href="#appendix-A.2-2" class="pilcrow">¶</a>
 </div>
 </section>
