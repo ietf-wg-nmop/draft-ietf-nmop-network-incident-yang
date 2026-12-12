@@ -1553,6 +1553,33 @@ to diagnose the Probable Root Cause of the fault and provide repair suggestions.
 
 NOTE TO THE RFC-EDITOR: Please remove this appendix before publication
 
+  v20 - v21
+  v19 - v20
+
+  * Some Editorial changes based on mailing list comments
+
+  * Fixing JSON Example issue
+
+  v18 - v19
+
+  * Align Tree diagram with YANG Module changes
+
+  * Fixing downref and move RFC9940 to informative references section
+
+  v17 - v18
+
+  * Clarify no IANA registry for identity hierarchies such as incident-domain,incident-category
+
+  * JSON Examples fixing
+
+  v16 - v17
+
+  * Change cause-name from string to identityref
+
+  * Add single quotes for tuple keys
+
+  * Incident Notification JSON Example Update
+
   v15 - v16
 
   * Change cause-name type from string to identityref
