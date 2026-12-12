@@ -633,6 +633,17 @@ an incident instance is identified, a new 'incident-no' is created.
 The 'incident-no' must be unique in the whole Incident Management
 System/server.
 
+An incident-no identifies a specific incident instance. Whenever a new
+incident instance is detected — including when a previously cleared
+incident (status = cleared) with the same (name, type, incident-qualifier)
+list keys occurs again and reuses the existing list entry —
+the Incident Server MUST assign a new incident-no to that instance. The
+incident-no MUST be unique within the Incident Server that generates it
+(for example, implemented as a monotonically increasing sequence number
+or a UUID). When an Incident Client interacts with multiple Incident
+Servers (Section 4), the client distinguishes incident instances by
+scoping incident-no to its originating Incident Server.
+
 ## The Incident Lifecycle
 
 The network incident model clearly separates network incident instance lifecycle
