@@ -2,7 +2,6 @@ module ietf-incident {
   yang-version 1.1;
   namespace "urn:ietf:params:xml:ns:yang:ietf-incident";
   prefix inc;
-
   import ietf-yang-types {
     prefix yang;
     reference
@@ -333,8 +332,7 @@ module ietf-incident {
     base diagnose-error;
     base resolve-error;
     description
-      "The incident is triggered when the incident does not
-       exist in the datastore and a Client performs the RPCs.";
+      "The referenced incident does not exist.";
   }
 
   identity probable-cause-unlocated {
