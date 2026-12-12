@@ -1240,7 +1240,7 @@ service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
 and the domain 'PTN'. The Probable Root Cause is also analysed.
 
 ~~~~ json
-{::include-fold ./yang/ietf-incident.json}
+
 ~~~~
 
 ## JSON Example on Incident Notifications
@@ -1249,7 +1249,7 @@ In this example, we show an example of the Incident notification in
 JSON encoding for the incident base model.
 
 ~~~~ json
-{::include-fold ./yang/incident-notification.json}
+
 ~~~~
 
 ##  Network Incident Correlated with Trouble Tickets
