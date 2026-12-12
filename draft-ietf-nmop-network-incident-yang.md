@@ -128,8 +128,8 @@ orders of magnitude) with the growth of service types and complexity
 and greatly overwhelm OSS platforms {{TMF724A}}; with existing known dependency
 relationships between metric, alarm, and events at each layer (e.g., packet
 layer or optical layer), it is possible to compress series of alarms
-(see Section 3.5.3 of {{?RFC8632}}) into fewer network incidents and there are
-many solutions in the market when this document was written that essentially do this to some degree.
+(see Section 3.5.3 of {{?RFC8632}}) into fewer network incidents and some
+existing products have already done this to some degree.
 However, conventional solutions such as data compression are time-consuming
 and labor-intensive, usually rely on maintenance engineers' experience for data
 analysis, which, in many cases, result in low processing efficiency, inaccurate
@@ -268,6 +268,7 @@ Probable Root Cause:
 : Conversely, a causal fault condition is a contributing action that influences the outcome of the incident or
   event, but is not the Probable Root Cause.
 
+Various examples in this document contain long lines that may be folded, as described in {{?RFC8792}}.
 
 # Sample Use Cases
 
@@ -1238,6 +1239,9 @@ In this example, we show a network incident that are associated with the
 service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
 and the domain 'PTN'. The Probable Root Cause is also analysed.
 
+~~~~ json
+{::include-fold ./examples/ietf-incident.json}
+~~~~
 ~~~~
 {
   "ietf-incident:incidents": {
@@ -1324,6 +1328,9 @@ and the domain 'PTN'. The Probable Root Cause is also analysed.
 In this example, we show an example of the Incident notification in
 JSON encoding for the incident base model.
 
+~~~~ json
+{::include-fold ./examples/incident-notification.json}
+~~~~
 ~~~~
 {
   "ietf-incident:incident-notification": {
