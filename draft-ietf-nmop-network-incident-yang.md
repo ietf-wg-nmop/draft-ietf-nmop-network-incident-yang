@@ -1244,6 +1244,16 @@ Dikshit Saumya for their valuable comments and great input to this work.
 
 # Examples of Network Incident Format Representation
 
+## llustrative Alarm Type YANG Module
+
+To allow validation of the JSON instance examples in this appendix using tools such as yanglint,
+the following non-normative example YANG module defines a concrete alarm-type-id identity
+(link-down-event) derived from the abstract al:alarm-type-id base identity defined in {{?RFC8632}}:
+
+~~~~ yang
+{::include-fold ./examples/example-incident-alarms.yang}
+~~~~
+
 ## Network Incident Correlated with Specific Network Topology and the Network Service
 
 In this example, we show a network incident that are associated with the
