@@ -4171,9 +4171,11 @@ module example-incident-alarms {
         <h3 id="name-network-incident-correlated">
 <a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-network-incident-correlated" class="section-name selfRef">Network Incident Correlated with Specific Network Topology and the Network Service</a>
         </h3>
-<p id="appendix-A.2-1">In this example, we show a network incident that are associated with the
-service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
-and the domain 'PTN'. The Probable Root Cause is also analysed.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-1">In this example, a single optical line fault is associated with the
+service-instance "optical-svc-A", node "example:D1" in network topology
+"example:L2-topo" (forming the composite key), and domain "ptn". The probable
+root cause is identified at the node level as "loss-of-signal", with the
+specific affected optical port identified in the resource list.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
 <div class="breakable lang-json sourcecode" id="appendix-A.2-2">
 <pre>
 =============== NOTE: '\' line wrapping per RFC 8792 ================
