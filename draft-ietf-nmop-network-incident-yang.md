@@ -831,8 +831,8 @@ executed atomically: if the operation fails for one or more referenced incidents
 (for example, due to incident-not-found or invalid-incident-state), the server
 MUST NOT modify the state of any incident in the request and MUST reject the entire
 RPC. When an RPC is rejected, the server MUST return an rpc-error element in NETCONF
-({{?RFC 6241}}, Section 4.3) or an error entry in the errors array in RESTCONF
-({{?RFC 8040}}, Section 7.1) for each failed incident-no in the input list (so
+({{?RFC6241}}, Section 4.3) or an error entry in the errors array in RESTCONF
+({{?RFC8040}}, Section 7.1) for each failed incident-no in the input list (so
 that more than one error entry may be returned if multiple incidents fail
 validation). Each error entry carries the incident-rpc-error structure (defined
 via rc:yang-data in Section 8) inside the NETCONF error-info element or the
