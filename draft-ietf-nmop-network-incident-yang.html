@@ -3454,8 +3454,10 @@ module ietf-incident {
 
   notification incident-notification {
     description
-      "Incident notification. It will be triggered when
-       the incident is raised, updated or cleared.";
+      "Notification sent when an incident is raised, updated,
+       or cleared. When the incident is updated or cleared, the
+       corresponding 'update-time' or 'clear-time' leaf from
+       'incident-time-info' is populated.";
     leaf incident-no {
       type incident-ref;
       mandatory true;
@@ -3465,14 +3467,8 @@ module ietf-incident {
          and RPCs, an Incident Client know which notification
          is the result of a given RPC.";
     }
+    uses incident-time-info;
     uses incident-info;
-    leaf time {
-      type yang:date-and-time;
-      description
-        "The time when an incident instance occurs.
-         It is the occur time of the first event during
-         incident detection.";
-    }
   }
 
   // Data definitions
