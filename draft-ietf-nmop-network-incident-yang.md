@@ -1249,7 +1249,7 @@ In this example, we show an example of the Incident notification in
 JSON encoding for the incident base model.
 
 ~~~~ json
-
+{::include-fold ./examples/incident-notification.json}
 ~~~~
 
 ##  Network Incident Correlated with Trouble Tickets
