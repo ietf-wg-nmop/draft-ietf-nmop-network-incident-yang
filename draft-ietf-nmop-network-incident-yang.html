@@ -3412,8 +3412,12 @@ module ietf-incident {
       leaf incident-no {
         type uint64;
         description
-          "Indicate the incident instance identifier
-           that fails the operation.";
+          "A server-assigned identifier that uniquely identifies an
+          incident instance within the Incident Server. A new
+          'incident-no' is assigned each time an incident instance is
+          raised, including when a previously cleared incident reoccurs
+          and reuses the same (name, type, incident-qualifier) list
+          entry.";
       }
       leaf reason {
         type identityref {
