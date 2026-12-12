@@ -1138,7 +1138,11 @@ Table of Contents
        reference
          "RFC 8791: YANG Data Structure Extensions";
      }
-
+     import ietf-yang-semver {
+       prefix ysv;
+       reference
+         "RFC YYYY: YANG Semantic Versioning";
+     }
      organization
        "IETF NMOP Working Group";
      contact
@@ -1190,11 +1194,15 @@ Table of Contents
         described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
         they appear in all capitals, as shown here.";
 
-     revision 2026-07-30 {
+     // RFC Ed.: update the date below with the date of RFC publication,
+     // set ysv:version to "1.0.0", replace XXXX with the RFC number
+     // assigned to this document, and remove this note.
+     revision 2026-12-12 {
+       ysv:version "0.21.0";
        description
          "Initial version.";
        reference
-         "RFC XXXX: A YANG Data Model for Network Incident Management.";
+         "RFC XXXX: A YANG Data Model for Network Incident Management";
      }
 
      // Identities
