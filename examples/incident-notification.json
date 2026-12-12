@@ -1,0 +1,71 @@
+{
+  "ietf-incident:incident-notification": {
+    "incident-no": 98765,
+    "name": "Link Failure Core Router",
+    "type": "ietf-incident:problem",
+    "incident-qualifier": "interface-down",
+    "service-instance": [
+      "srv-mpls-vpn-01",
+      "srv-voip-05"
+    ],
+    "domain": "ietf-incident:transport",
+    "priority": "critical",
+    "status": "raised",
+    "ack-status": "unacknowledged",
+    "category": "ietf-incident:network",
+    "detail": "Interface GigabitEthernet0/0/1 reports a Link Down state due to loss of signal.",
+    "resolve-advice": "Check physical fiber connections and optics transceiver at local node.",
+    "sources": {
+      "source": [
+        {
+          "node-ref": "router-core-01",
+          "network-ref": "backbone-east",
+          "resource": [
+            {
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      ]
+    },
+    "probable-causes": {
+      "probable-cause": [
+        {
+          "node-ref": "router-core-01",
+          "network-ref": "backbone-east",
+          "resource": [
+            {
+              "name": "GigabitEthernet0/0/1",
+              "cause-name": "ietf-incident:loss-of-signal",
+              "detail": "Laser rx power below operational threshold."
+            }
+          ],
+          "cause-name": "ietf-incident:interface-hardware-failure",
+          "detail": "SFP module may need replacement."
+        }
+      ]
+    },
+    "probable-events": {
+      "probable-event": [
+        {
+          "type": "ietf-incident:alarm",
+          "event-id": "AL-55443"
+        }
+      ]
+    },
+    "events": {
+      "event": [
+        {
+          "type": "ietf-incident:alarm",
+          "event-id": "AL-55443",
+          "alarm": {
+            "resource": "GigabitEthernet0/0/1",
+            "alarm-type-id": "example-alarms:link-down-event",
+            "alarm-type-qualifier": "port-failure"
+          }
+        }
+      ]
+    },
+    "time": "2026-09-12T08:47:00Z"
+  }
+}
