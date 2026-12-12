@@ -144,7 +144,7 @@ relationships with both network service and network topology at various differen
 layers, which not only can be used at a specific layer in one domain but also can be used to
 span across layers for multi-layer network troubleshooting.
 
-As described in {{?RFC9940}}, a network incident refers
+As described in {{!RFC9940}}, a network incident refers
 to an undesired Occurrence such as an unexpected interruption of a network service,
 degradation of the quality of a network service, or the below-target performance of
 a network service. Different data sources, including alarms, metrics, and other anomaly
@@ -178,7 +178,7 @@ in this YANG module.
 
 {::boilerplate bcp14-tagged}
 
-The following terms are defined in {{?RFC9940}}, {{?RFC9543}} and
+The following terms are defined in {{!RFC9940}}, {{?RFC9543}} and
 are not redefined here:
 
 *  Alarm
@@ -907,7 +907,7 @@ incident-not-found
 
 This module imports types from {{!RFC9911}}, {{!RFC8632}}, {{!RFC8345}}, {{!RFC8791}}
 and uses types defined in {{?RFC9376}}, {{?RFC1136}}, {{?RFC6373}}, {{?RFC8348}},
-{{?RFC8632}}, {{?RFC5277}}, {{?RFC9940}}, {{!RFC9375}}, {{?RFC8639}},
+{{?RFC8632}}, {{?RFC5277}}, {{!RFC9940}}, {{!RFC9375}}, {{?RFC8639}},
 {{?RFC8641}}, {{?I-D.ietf-netconf-notif-envelope}}.
 
 ~~~~
@@ -990,7 +990,7 @@ or notifications for the same incident-no are matched to update the same inciden
 
 A YANG model for the alarm management {{?RFC8632}} defines a standard
 interface to manage the lifecycle of alarms.  Alarms represent the
-undesirable state of network resources {{?RFC9940}},
+undesirable state of network resources {{!RFC9940}},
 The alarm data model also defines the Probable Root Causes and impacted
 services fields, but there may be insufficient information to determine them
 at lower layer system (mainly in devices level), so alarms do not always tell
