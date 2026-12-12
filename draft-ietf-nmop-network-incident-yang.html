@@ -2549,31 +2549,26 @@ module ietf-incident {
       "Indicates a transport domain.";
   }
 
-  identity otn {
-    base transport;
-    description
-      "Indicates an optical transport network domain.";
-    reference
-      "RFC 9376: Applicability of GMPLS for beyond 100 Gbit/s Optical
-                Transport Network";
-  }
-
   identity ip {
     base single-domain;
     description
       "Indicates an IP domain.";
+  }
+  identity otn {
+    base transport;
+    description
+      "Indicates an Optical Transport Network (OTN) domain.";
     reference
-      "RFC 1136: Administrative Domains and Routing Domains A Model
-                 for Routing in the Internet";
+      "ITU-T G.872: Architecture of optical transport networks";
   }
 
   identity ptn {
     base ip;
     description
-      "Indicates a packet transport network domain.";
+      "Indicates a Packet Transport Network (PTN) domain.";
     reference
-      "RFC 6373: MPLS Transport Profile (MPLS-TP) Control Plane
-                 Framework";
+      "ITU-T G.8101: Terms and definitions for MPLS transport
+       profile";
   }
 
   identity cross-domain {
@@ -2591,40 +2586,18 @@ module ietf-incident {
     base incident-category;
     description
       "Device category.";
-    reference
-      "RFC 8348: A YANG Data Model for Hardware Management";
-  }
-
-  identity power-environment {
-    base device;
-    description
-      "Power environment category.";
-    reference
-      "RFC 8348: A YANG Data Model for Hardware Management";
   }
 
   identity device-hardware {
     base device;
     description
       "Device hardware category.";
-    reference
-      "RFC 8348: A YANG Data Model for Hardware Management";
-  }
-
-  identity device-software {
-    base device;
-    description
-      "Device software category.";
-    reference
-      "RFC 8348: A YANG Data Model for Hardware Management";
   }
 
   identity line-card {
     base device-hardware;
     description
       "Line card category.";
-    reference
-      "RFC 8348: A YANG Data Model for Hardware Management";
   }
 
   identity maintenance {
@@ -2673,14 +2646,6 @@ module ietf-incident {
       "RFC 8632: A YANG Data Model for Alarm Management";
   }
 
-  identity link-down {
-    base event-type;
-    description
-      "Link down event type.";
-    reference
-      "RFC 8632: A YANG Data Model for Alarm Management";
-  }
-
   identity notif {
     base event-type;
     description
@@ -2713,13 +2678,36 @@ module ietf-incident {
     description
       "The abstract identity for Incident type.";
   }
+  identity link-down {
+    base incident-type;
+    description
+      "Indicates an incident triggered by a link-down state-change
+       event (e.g., an interface operational status transition
+       rather than an alarm entry).";
+    reference
+      "RFC 2863: The Interfaces Group MIB";
+  }
 
+  identity device-software {
+    base incident-type;
+    description
+      "Indicates an incident caused by a device software fault,
+       such as a process crash or software upgrade failure.";
+  }
+
+  identity power-environment {
+    base incident-type;
+    description
+      "Indicates an incident caused by power supply or
+       environmental conditions, such as power loss or high
+       temperature.";
+  }
   identity problem {
     base incident-type;
     description
-      "It indicates the class of the incident is a problem
-       (i.e., cause of the incident) for example an interface
-       fails to work.";
+      "Indicates a problem associated with one or more recurring
+       or related incidents, which may or may not yet be
+       associated with a known cause.";
     reference
       "RFC 9940: Some Key Terms for Network Fault and Problem
                  Management";
@@ -2728,9 +2716,12 @@ module ietf-incident {
   identity sla-violation {
     base incident-type;
     description
-      "It indicates the class of the incident is an SLA
-       violation, for example high CPU rate may cause
-       a fault in the future.";
+      "Indicates a Service Level Agreement (SLA) violation, such
+       as end-to-end service latency, jitter, packet loss, or
+       unavailability exceeding contracted thresholds.";
+    reference
+      "RFC 9543: A Framework for Network Slices in Networks Built
+       from IETF Technologies";
   }
 
   identity acknowledge-error {
