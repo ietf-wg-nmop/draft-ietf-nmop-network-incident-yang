@@ -3447,8 +3447,10 @@ module ietf-incident {
 
   notification incident-notification {
     description
-      "Incident notification. It will be triggered when
-       the incident is raised, updated or cleared.";
+      "Notification sent when an incident is raised, updated,
+       or cleared. When the incident is updated or cleared, the
+       corresponding 'update-time' or 'clear-time' leaf from
+       'incident-time-info' is populated.";
     leaf incident-no {
       type incident-ref;
       mandatory true;
