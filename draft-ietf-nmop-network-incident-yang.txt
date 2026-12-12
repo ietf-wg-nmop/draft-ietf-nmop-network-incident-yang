@@ -2911,8 +2911,8 @@ A.2.  JSON Example on Incident Notifications
        "probable-causes": {
          "probable-cause": [
            {
-             "node-ref": "router-core-01",
-             "network-ref": "backbone-east",
+             "node-ref": "urn:example:node:router-core-01",
+             "network-ref": "urn:example:network:backbone-east",
              "resource": [
                {
                  "name": "GigabitEthernet0/0/1",
@@ -2940,13 +2940,14 @@ A.2.  JSON Example on Incident Notifications
              "event-id": "AL-55443",
              "alarm": {
                "resource": "GigabitEthernet0/0/1",
-               "alarm-type-id": "example-alarms:link-down-event",
+               "alarm-type-id": "example-incident-alarms:link-down-\
+                                                                 event",
                "alarm-type-qualifier": "port-failure"
              }
            }
          ]
        },
-       "time": "2026-09-12T08:47:00Z"
+       "occur-time": "2026-07-30T10:00:00Z"
      }
    }
 
