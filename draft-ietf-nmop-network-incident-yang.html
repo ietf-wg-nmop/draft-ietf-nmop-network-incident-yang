@@ -3797,23 +3797,14 @@ RESTCONF protocol operations and content.<a href="#section-11-2" class="pilcrow"
 <p id="section-11-3">Some of the readable data nodes in this YANG module may be considered
 sensitive or vulnerable in some network environments.  It is thus
 important to control read access (e.g., via get, get-config, or
-notification) to these data nodes.  These are the subtrees and data
-nodes and their sensitivity/vulnerability:<a href="#section-11-3" class="pilcrow">¶</a></p>
-<p id="section-11-4">'/incidents/incident': This list specifies the network incident entries,
-such as the service-instance leaf-list and the sources/probable-causes
-containers may reveal customer-identifiable information (e.g., which VPN services
-are affected, which customer endpoints are involved). Unauthorized read access
-of this list can allow intruders to access network incident information and
-potentially get a picture of the broken state of the network. Intruders may
-exploit the vulnerabilities of the network to lead to further negative impact
-on the network. Care must be taken to ensure that this list is accessed only
-by authorized users.<a href="#section-11-4" class="pilcrow">¶</a></p>
-<p id="section-11-5">Some of the RPC operations in this YANG module may be considered
+notification) to these data nodes. There are no particularly sensitive
+writable data nodes.<a href="#section-11-3" class="pilcrow">¶</a></p>
+<p id="section-11-4">Some of the RPC operations in this YANG module may be considered
 sensitive or vulnerable in some network environments.  It is thus
 important to control access to these operations. Therefore nacm:default-deny-all
 has been set on the incident-diagnose and incident-resolve RPCs. These are the
-operations and their sensitivity/vulnerability:<a href="#section-11-5" class="pilcrow">¶</a></p>
-<p id="section-11-6">"incident-diagnose": This RPC operation is used to diagnose a network incident.
+operations and their sensitivity/vulnerability:<a href="#section-11-4" class="pilcrow">¶</a></p>
+<p id="section-11-5">"incident-diagnose": This RPC operation is used to diagnose a network incident.
 Because diagnostic actions may involve active probing (such as test packet
 injection, per Section 7.4) that can affect running network services (Section 5.2),
 an unauthorized or buggy client invoking this RPC could degrade service performance
@@ -3823,8 +3814,8 @@ system and network resources. To mitigate these risks, this RPC is marked with
 nacm:default-deny-all <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span> so that only explicitly authorized clients can
 invoke it. If a server lacks sufficient resources to fulfill a request, it may
 reject the request using the RPC error mechanisms defined in Section 7.6 without
-compromising the security of data at rest on the server.<a href="#section-11-6" class="pilcrow">¶</a></p>
-<p id="section-11-7">"incident-resolve": This RPC operation is used to resolve a network incident.
+compromising the security of data at rest on the server.<a href="#section-11-5" class="pilcrow">¶</a></p>
+<p id="section-11-6">"incident-resolve": This RPC operation is used to resolve a network incident.
 Because resolution actions may involve rerouting traffic, modifying configurations,
 (Section 5.3), an unauthorized or buggy client invoking this RPC could disrupt
 active traffic and cause a network outage. Additionally, an unexpectedly large
@@ -3834,15 +3825,7 @@ RPC is marked with nacm:default-deny-all <span>[<a href="#RFC8341" class="cite x
 authorized clients can invoke it. If a server lacks sufficient resources to
 fulfill a request, it may reject the request using the RPC error mechanisms
 defined in Section 7.6 without compromising the security of data at rest on
-the server.<a href="#section-11-7" class="pilcrow">¶</a></p>
-<p id="section-11-8">"incident-acknowledge": This RPC operation is used to confirm the incident
-to ensure that the client knows the incident. If a malicious or buggy client
-repeatedly confirms multiple incidents at a time, the result might be an
-excessive use of system resources on the server side as well as network resources.
-Servers <span class="bcp14">MUST</span> ensure they have sufficient resources to fulfill this request;
-otherwise, they can choose to block connection (e.g., block abusive IP address)
-to this client and/or reject the request using rpc errors defined in
-section 7.6.<a href="#section-11-8" class="pilcrow">¶</a></p>
+the server.<a href="#section-11-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
