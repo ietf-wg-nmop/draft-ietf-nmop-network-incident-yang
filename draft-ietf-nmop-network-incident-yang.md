@@ -825,6 +825,19 @@ If the RPC fails, the RPC error response MUST indicate the reason for the
 failure. The structures defined in this document MUST encode specific errors
 and be inserted in the error response to indicate the reason for the failure.
 
+Each of the RPCs (incident-acknowledge, incident-diagnose, and incident-resolve)
+accepts a leaf-list of one or more incident-no values. These operations MUST be
+executed atomically: if the operation fails for one or more referenced incidents
+(for example, due to incident-not-found or invalid-incident-state), the server
+MUST NOT modify the state of any incident in the request and MUST reject the entire
+RPC. When an RPC is rejected, the server MUST return an rpc-error element in NETCONF
+({{?RFC6241}}, Section 4.3) or an error entry in the errors array in RESTCONF
+({{?RFC8040}}, Section 7.1) for each failed incident-no in the input list (so
+that more than one error entry may be returned if multiple incidents fail
+validation). Each error entry carries the incident-rpc-error structure (defined
+via rc:yang-data in Section 8) inside the NETCONF error-info element or the
+RESTCONF error-info object, identifying the specific incident-no and error-reason.
+
 The tree diagram {{!RFC8340}} for structures is defined as follows:
 
 ~~~
