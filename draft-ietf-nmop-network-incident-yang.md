@@ -128,8 +128,8 @@ orders of magnitude) with the growth of service types and complexity
 and greatly overwhelm OSS platforms {{TMF724A}}; with existing known dependency
 relationships between metric, alarm, and events at each layer (e.g., packet
 layer or optical layer), it is possible to compress series of alarms
-(see Section 3.5.3 of {{?RFC8632}}) into fewer network incidents and there are
-many solutions in the market when this document was written that essentially do this to some degree.
+(see Section 3.5.3 of {{?RFC8632}}) into fewer network incidents and some
+existing products have already done this to some degree.
 However, conventional solutions such as data compression are time-consuming
 and labor-intensive, usually rely on maintenance engineers' experience for data
 analysis, which, in many cases, result in low processing efficiency, inaccurate
@@ -268,6 +268,7 @@ Probable Root Cause:
 : Conversely, a causal fault condition is a contributing action that influences the outcome of the incident or
   event, but is not the Probable Root Cause.
 
+Various examples in this document contain long lines that may be folded, as described in {{?RFC8792}}.
 
 # Sample Use Cases
 
@@ -1238,85 +1239,8 @@ In this example, we show a network incident that are associated with the
 service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
 and the domain 'PTN'. The Probable Root Cause is also analysed.
 
-~~~~
-{
-  "ietf-incident:incidents": {
-    "incident": [
-      {
-        "name": "line fault",
-        "type": "ietf-incident:problem",
-        "incident-qualifier": "line fault",
-        "incident-no": 56433218,
-        "service-instance": [
-          "optical-svc-A"
-        ],
-        "domain": "ietf-incident:ptn",
-        "priority": "critical",
-        "occur-time": "2026-03-10T04:01:12Z",
-        "clear-time": "2026-03-10T06:01:12Z",
-        "ack-time": "2026-03-10T05:01:12Z",
-        "last-updated": "2026-03-10T05:31:12Z",
-        "status": "cleared",
-        "ack-status": "acknowledged",
-        "category": "ietf-incident:network",
-        "sources": {
-          "source": [
-            {
-              "node-ref": "example:D1",
-              "network-ref": "example:L2-topo",
-              "resource": [
-                {
-                  "name": "7985e01a-5aad-11ea-b214-286ed488cf99"
-                }
-              ]
-            }
-          ]
-        },
-        "probable-causes": {
-          "probable-cause": [
-            {
-              "node-ref": "example:D1",
-              "network-ref": "example:L2-topo",
-              "cause-name": "ietf-incident:loss-of-signal",
-              "detail": "Feeder fiber loss: connector dirty or bent.",
-              "resource": [
-                {
-                  "name": "7985e01a-5aad-11ea-b214-286ed488cf99",
-                  "cause-name": "ietf-incident:interface-hardware-failure",
-                  "detail": "Frame=0, Slot=6, Port=7, ODF=ODF001"
-                }
-              ]
-            }
-          ]
-        },
-        "probable-events": {
-          "probable-event": [
-            {
-              "event-id": "8921834",
-              "type": "ietf-incident:alarm"
-            }
-          ]
-        },
-        "events": {
-          "event": [
-            {
-              "event-id": "8921832",
-              "type": "ietf-incident:alarm"
-            },
-            {
-              "event-id": "8921833",
-              "type": "ietf-incident:alarm"
-            },
-            {
-              "event-id": "8921834",
-              "type": "ietf-incident:alarm"
-            }
-          ]
-        }
-      }
-    ]
-  }
-}
+~~~~ json
+
 ~~~~
 
 ## JSON Example on Incident Notifications
@@ -1324,78 +1248,8 @@ and the domain 'PTN'. The Probable Root Cause is also analysed.
 In this example, we show an example of the Incident notification in
 JSON encoding for the incident base model.
 
-~~~~
-{
-  "ietf-incident:incident-notification": {
-    "incident-no": 98765,
-    "name": "Link Failure Core Router",
-    "type": "ietf-incident:problem",
-    "incident-qualifier": "interface-down",
-    "service-instance": [
-      "srv-mpls-vpn-01",
-      "srv-voip-05"
-    ],
-    "domain": "ietf-incident:transport",
-    "priority": "critical",
-    "status": "raised",
-    "ack-status": "unacknowledged",
-    "category": "ietf-incident:network",
-    "detail": "Interface GigabitEthernet0/0/1 reports a Link Down state due to loss of signal.",
-    "resolve-advice": "Check physical fiber connections and optics transceiver at local node.",
-    "sources": {
-      "source": [
-        {
-          "node-ref": "router-core-01",
-          "network-ref": "backbone-east",
-          "resource": [
-            {
-              "name": "GigabitEthernet0/0/1"
-            }
-          ]
-        }
-      ]
-    },
-    "probable-causes": {
-      "probable-cause": [
-        {
-          "node-ref": "router-core-01",
-          "network-ref": "backbone-east",
-          "resource": [
-            {
-              "name": "GigabitEthernet0/0/1",
-              "cause-name": "ietf-incident:loss-of-signal",
-              "detail": "Laser rx power below operational threshold."
-            }
-          ],
-          "cause-name": "ietf-incident:interface-hardware-failure",
-          "detail": "SFP module may need replacement."
-        }
-      ]
-    },
-    "probable-events": {
-      "probable-event": [
-        {
-          "type": "ietf-incident:alarm",
-          "event-id": "AL-55443"
-        }
-      ]
-    },
-    "events": {
-      "event": [
-        {
-          "type": "ietf-incident:alarm",
-          "event-id": "AL-55443",
-          "alarm": {
-            "resource": "GigabitEthernet0/0/1",
-            "alarm-type-id": "example-alarms:link-down-event",
-            "alarm-type-qualifier": "port-failure"
-          }
-        }
-      ]
-    },
-    "time": "2026-09-12T08:47:00Z"
-  }
-}
+~~~~ json
+
 ~~~~
 
 ##  Network Incident Correlated with Trouble Tickets
