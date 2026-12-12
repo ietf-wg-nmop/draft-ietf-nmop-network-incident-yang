@@ -1965,6 +1965,7 @@ Table of Contents
      // RPCs
 
      rpc incident-acknowledge {
+       nacm:default-deny-all;
        description
          "This rpc can be used to acknowledge the specified
           incidents.";
@@ -1981,6 +1982,7 @@ Table of Contents
      }
 
      rpc incident-diagnose {
+       nacm:default-deny-all;
        description
          "This rpc can be used to diagnose the specified
           incidents. The result of diagnosis will be reported
@@ -1998,6 +2000,7 @@ Table of Contents
      }
 
      rpc incident-resolve {
+       nacm:default-deny-all;
        description
          "This rpc can be used to resolve the specified
           incidents. The result of resolution will be reported
