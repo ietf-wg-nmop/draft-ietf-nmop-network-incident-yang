@@ -820,14 +820,14 @@ module ietf-incident {
               }
               leaf threshold-value {
                 type decimal64 {
-                  fraction-digits 2;
+                  fraction-digits 6;
                 }
                 description
                   "Threshold value for the specific metric.";
               }
               leaf observed-value {
                 type decimal64 {
-                  fraction-digits 2;
+                  fraction-digits 6;
                 }
                 description
                   "Observed value for the specific metric.";
