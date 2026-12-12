@@ -5,13 +5,13 @@
 NMOP Working Group                                                 T. Hu
 Internet-Draft                                                      CMCC
 Intended status: Standards Track                         L. M. Contreras
-Expires: 12 May 2027                                          Telefonica
+Expires: 15 June 2027                                         Telefonica
                                                                    Q. Wu
                                                                   Huawei
                                                                 N. Davis
                                                                    Ciena
                                                                  C. Feng
-                                                         8 November 2026
+                                                        12 December 2026
 
 
            A YANG Data Model for Network Incident Management
@@ -40,7 +40,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 May 2027.
+   This Internet-Draft will expire on 15 June 2027.
 
 Copyright Notice
 
@@ -2606,9 +2606,9 @@ Informative References
               Feng, A. H., Francois, P., Graf, T., and B. Claise,
               "Extensible YANG Model for YANG-Push Notifications", Work
               in Progress, Internet-Draft, draft-ietf-netconf-notif-
-              envelope-07, 31 October 2026,
+              envelope-09, 8 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-netconf-
-              notif-envelope-07>.
+              notif-envelope-09>.
 
    [I-D.ietf-netconf-trace-ctx-extension]
               Gagliano, R., Rennerskog, C., Larsson, K., and J.
@@ -2627,12 +2627,11 @@ Informative References
               network-anomaly-architecture-08>.
 
    [I-D.ietf-nmop-network-anomaly-lifecycle]
-              Riccobene, V., Graf, T., Du, W., and A. H. Feng, "An
-              Experiment: Network Anomaly Detection Lifecycle", Work in
-              Progress, Internet-Draft, draft-ietf-nmop-network-anomaly-
-              lifecycle-07, 6 September 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-nmop-
-              network-anomaly-lifecycle-07>.
+              Riccobene, V., Graf, T., Du, W., and A. H. Feng, "Network
+              Anomaly Detection Lifecycle", Work in Progress, Internet-
+              Draft, draft-ietf-nmop-network-anomaly-lifecycle-08, 17
+              November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-nmop-network-anomaly-lifecycle-08>.
 
    [I-D.ietf-nmop-network-anomaly-semantics]
               Graf, T., Du, W., Feng, A. H., and V. Riccobene, "Semantic
@@ -2655,8 +2654,9 @@ Informative References
               and S. Schneider, "Research Challenges in Coupling
               Artificial Intelligence and Network Management", Work in
               Progress, Internet-Draft, draft-irtf-nmrg-ai-challenges-
-              06, 6 July 2026, <https://datatracker.ietf.org/doc/html/
-              draft-irtf-nmrg-ai-challenges-06>.
+              07, 19 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-irtf-nmrg-ai-
+              challenges-07>.
 
    [I-D.mackey-nmop-kg-for-netops]
               Mackey, M., Claise, B., Graf, T., Keller, H., Voyer, D.,
