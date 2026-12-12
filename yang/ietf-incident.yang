@@ -886,7 +886,6 @@ module ietf-incident {
   // RPCs
 
   rpc incident-acknowledge {
-    nacm:default-deny-all;
     description
       "This rpc can be used to acknowledge the specified
        incidents.";
