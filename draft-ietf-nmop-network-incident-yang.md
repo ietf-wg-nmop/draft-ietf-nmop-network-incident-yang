@@ -1240,7 +1240,7 @@ service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
 and the domain 'PTN'. The Probable Root Cause is also analysed.
 
 ~~~~ json
-
+{::include-fold ./examples/ietf-incident.json}
 ~~~~
 
 ## JSON Example on Incident Notifications
