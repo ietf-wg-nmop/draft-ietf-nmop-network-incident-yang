@@ -1,0 +1,28 @@
+module example-incident-alarms {
+  yang-version 1.1;
+  namespace "urn:example:incident-alarms";
+  prefix ex-al;
+
+  import ietf-alarms {
+    prefix al;
+    reference
+      "RFC 8632: A YANG Data Model for Alarm Management";
+  }
+
+  organization
+    "IETF NMOP Working Group";
+  description
+    "Illustrative YANG module defining an example alarm-type-id
+     identity used in Appendix A validation examples.";
+
+  revision 2026-12-12 {
+    description
+      "Initial example module.";
+  }
+
+  identity link-down-event {
+    base al:alarm-type-id;
+    description
+      "Example alarm type indicating a link-down event.";
+  }
+}
