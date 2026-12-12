@@ -1809,8 +1809,8 @@ out the correlations of them, if the correlations match the network incident
 rules, network incident is identified, and reported to the client.
 If the network incident is repeated many times, the problem needs to be
 raised based on the incident and the operator's policy.
-Service Impact Assessment <span class="bcp14">SHOULD</span> be performed if a network incident is identified,
-and the content of network incident <span class="bcp14">SHOULD</span> be updated if impacted network
+Service Impact Assessment should be performed if a network incident is identified,
+and the content of network incident should be updated if impacted network
 services are detected.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
 <p id="section-5.1-4">AI/ML may be used to identify the network incident.  Expert system and online
 learning can help AI to identify the correlation of alarms, metrics
@@ -1915,7 +1915,7 @@ Incident Client may diagnose the incident to determine the Probable Root Cause.
 Some diagnosis operations may affect the running network services.  The
 Incident Client can choose not to perform that diagnosis operation after
 determining the impact is not trivial.  The Incident Server can also perform
-self-diagnosis.  However, the self-diagnosis <span class="bcp14">MUST NOT</span> affect the running
+self-diagnosis.  However, the self-diagnosis must not affect the running
 network services.  Possible diagnosis methods include link reachability
 detection, link quality detection, alarm/log analysis, and short-term
 fine-grained monitoring of network quality metrics, etc.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
@@ -1932,7 +1932,7 @@ incident by invoking other functions, such as routing calculation function,
 configuration function, dispatching a ticket or asking the server to resolve it.
 Generally, the Incident Client would attempt to directly resolve the Probable
 Root Cause.  If the Probable Root Cause cannot be resolved, an alternative
-solution <span class="bcp14">SHOULD</span> be sought.  For example, if a network incident caused by a
+solution should be sought.  For example, if a network incident caused by a
 physical component failure and cannot be automatically resolved, the standby
 link can be used to bypass the faulty component.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <p id="section-5.3-2">Incident Server monitors the status of the network incident, if the faults
@@ -1958,7 +1958,7 @@ after determining the impact is not trivial.<a href="#section-5.3-3" class="pilc
         </h3>
 <p id="section-6.1-1">An 'incident-no' is used as an identifier of an incident instance, if
 an incident instance is identified, a new 'incident-no' is created.
-The 'incident-no' <span class="bcp14">MUST</span> be unique in the whole Incident Management
+The 'incident-no' must be unique in the whole Incident Management
 System/server.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2002,7 +2002,7 @@ resolved, the status changes to 'cleared'.<a href="#section-6.2.1-1" class="pilc
 <p id="section-6.2.2-1">Operators can act upon network incident with network incident RPCs. From an operator
 perspective, the lifecycle of a network incident instance includes 'acknowledged',
 'diagnosed', and 'resolved'.<a href="#section-6.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-6.2.2-2">When a network incident instance is generated, the operator <span class="bcp14">SHOULD</span> acknowledge the
+<p id="section-6.2.2-2">When a network incident instance is generated, the operator should acknowledge the
 network incident with 'incident-acknowledge' RPC. And then the operator attempts to
 diagnose the network incident with 'incident-diagnose' RPC (for example, find out the
 Probable Root Cause and affected components). Diagnosis is not mandatory. If the Probable
@@ -2354,15 +2354,15 @@ process, a notification update will be triggered.<a href="#section-7.5-3" class=
         <h3 id="name-rpc-failure">
 <a href="#section-7.6" class="section-number selfRef">7.6. </a><a href="#name-rpc-failure" class="section-name selfRef">RPC Failure</a>
         </h3>
-<p id="section-7.6-1">If the RPC fails, the RPC error response <span class="bcp14">MUST</span> indicate the reason for the
-failure. The structures defined in this document <span class="bcp14">MUST</span> encode specific errors
+<p id="section-7.6-1">If the RPC fails, the RPC error response must indicate the reason for the
+failure. The structures defined in this document must encode specific errors
 and be inserted in the error response to indicate the reason for the failure.<a href="#section-7.6-1" class="pilcrow">¶</a></p>
 <p id="section-7.6-2">Each of the RPCs (incident-acknowledge, incident-diagnose, and incident-resolve)
-accepts a leaf-list of one or more incident-no values. These operations <span class="bcp14">MUST</span> be
+accepts a leaf-list of one or more incident-no values. These operations must be
 executed atomically: if the operation fails for one or more referenced incidents
 (for example, due to incident-not-found or invalid-incident-state), the server
-<span class="bcp14">MUST NOT</span> modify the state of any incident in the request and <span class="bcp14">MUST</span> reject the entire
-RPC. When an RPC is rejected, the server <span class="bcp14">MUST</span> return an rpc-error element in NETCONF
+must NOT modify the state of any incident in the request and must reject the entire
+RPC. When an RPC is rejected, the server must return an rpc-error element in NETCONF
 (<span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span>, Section 4.3) or an error entry in the errors array in RESTCONF
 (<span>[<a href="#RFC8040" class="cite xref">RFC8040</a>]</span>, Section 7.1) for each failed incident-no in the input list (so
 that more than one error entry may be returned if multiple incidents fail
@@ -3741,7 +3741,7 @@ the IETF in its decision processes in progressing drafts to RFCs.
 Please note that the listing of any individual implementation here
 does not imply endorsement by the IETF.  Furthermore, no effort has
 been spent to verify the information presented here that was supplied
-by IETF contributors.  This is not intended as, and <span class="bcp14">MUST NOT</span> be
+by IETF contributors.  This is not intended as, and must NOT be
 construed to be, a catalog of available implementations or their
 features.  Readers are advised to note that other implementations may
 exist.<a href="#section-10-1" class="pilcrow">¶</a></p>
