@@ -669,6 +669,14 @@ Root Cause and affected components are known when the network incident is genera
 diagnosis is not required.  After locating the Probable Root Cause and affected components,
 operator can try to resolve the network incident by invoking 'incident-resolve' RPC.
 
+In the ietf-incident YANG module, ack-status tracks operator awareness and responsibility
+independently of Network Incident Instance Lifecycle status: invoking incident-acknowledge
+updates ack-status without changing status, and clearing the underlying fault transitions
+status to cleared without altering ack-status. By contrast, incident-diagnose and
+incident-resolve are action RPCs rather than persistent state flags, triggering diagnostics
+or remediation while the Incident Server transitions status to cleared (and records clear-time)
+only once the underlying fault is verified resolved.
+
 # Incident Data Model Design
 
 ## Overview
