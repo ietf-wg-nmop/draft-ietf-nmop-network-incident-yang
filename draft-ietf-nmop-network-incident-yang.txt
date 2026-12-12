@@ -1357,7 +1357,7 @@ Table of Contents
           RFC 8641: Subscription to YANG Notifications for
                     Datastore Updates and
           I-D.ietf-netconf-notif-envelope: Extensible YANG
-                        Model for YANG-Push Notifications";
+          Model for YANG-Push Notifications";
      }
 
      identity metric {
@@ -1641,11 +1641,6 @@ Table of Contents
        description
          "The grouping which defines the network
           resources of a node.";
-       uses nw:network-ref {
-          refine "network-ref" {
-            mandatory true;
-          }
-       }
        uses nw:node-ref;
        list resource {
          key "name";
@@ -2033,9 +2028,8 @@ Table of Contents
            type incident-ref;
            min-elements 1;
            description
-             "The unique number of an incident instance
-              based on the incident-no which is corresponding
-              to the name type incident-qualifier keys.";
+             "A server-assigned identifier that uniquely identifies an
+              incident instance within the Incident Server.";
          }
        }
      }
@@ -2051,9 +2045,8 @@ Table of Contents
            type incident-ref;
            min-elements 1;
            description
-             "The unique number of an incident instance
-              based on the incident-no which is corresponding
-              to the name type incident-qualifier keys.";
+             "A server-assigned identifier that uniquely identifies an
+              incident instance within the Incident Server.";
          }
        }
      }
@@ -2069,9 +2062,8 @@ Table of Contents
            type incident-ref;
            min-elements 1;
            description
-             "The unique number of an incident instance
-              based on the incident-no which is corresponding
-              to the name type incident-qualifier keys.";
+             "A server-assigned identifier that uniquely identifies an
+              incident instance within the Incident Server.";
          }
        }
      }
@@ -2082,15 +2074,15 @@ Table of Contents
            "This structure data must be inserted in the RPC
             error response to indicate the reason for the
             incident acknowledge failure.";
-         leaf incident-no {
+             leaf incident-no {
            type uint64;
            description
-             "A server-assigned identifier that uniquely identifies an
-             incident instance within the Incident Server. A new
-             'incident-no' is assigned each time an incident instance is
-             raised, including when a previously cleared incident reoccurs
-             and reuses the same (name, type, incident-qualifier) list
-             entry.";
+             "A server-assigned identifier that uniquely identifies
+              an incident instance within the Incident Server. A new
+              'incident-no' is assigned each time an incident instance
+              is raised, including when a previously cleared incident
+              reoccurs and reuses the same (name, type,
+              incident-qualifier) list entry.";
          }
          leaf reason {
            type identityref {
@@ -2117,8 +2109,12 @@ Table of Contents
          leaf incident-no {
            type uint64;
            description
-             "Indicate the incident instance identifier
-              that fails the operation.";
+             "A server-assigned identifier that uniquely identifies
+              an incident instance within the Incident Server. A new
+              'incident-no' is assigned each time an incident instance
+              is raised, including when a previously cleared incident
+              reoccurs and reuses the same (name, type,
+              incident-qualifier) list entry.";
          }
          leaf reason {
            type identityref {
@@ -2145,8 +2141,12 @@ Table of Contents
          leaf incident-no {
            type uint64;
            description
-             "Indicate the incident instance identifier that
-              fails the operation.";
+             "A server-assigned identifier that uniquely identifies
+              an incident instance within the Incident Server. A new
+              'incident-no' is assigned each time an incident instance
+              is raised, including when a previously cleared incident
+              reoccurs and reuses the same (name, type,
+              incident-qualifier) list entry.";
          }
          leaf reason {
            type identityref {
@@ -2200,9 +2200,8 @@ Table of Contents
            type uint64;
            mandatory true;
            description
-             "The unique identifier of the incident
-              instance based on the name type
-              incident-qualifier keys.";
+             "A server-assigned identifier that uniquely identifies an
+             incident instance within the Incident Server.";
          }
          uses incident-info;
          uses incident-time-info;
