@@ -952,9 +952,9 @@ the incident list:
      }
 
 In the meanwhile, in order to improve processing efficiency, this incident data
-model also allows using the unique sequence number 'incident-no' to identify each
-incident instance, this means that incident RPCs or notifications for the same
-incident-no are matched to update the same incident instance.
+model also allows using a unique incident instance identifier (incident-no) assigned
+by the Incident Server to identify each incident instance, this means that incident RPCs
+or notifications for the same incident-no are matched to update the same incident instance.
 
 ## Interworking with Alarm Management
 
