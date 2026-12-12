@@ -1256,9 +1256,11 @@ the following non-normative example YANG module defines a concrete alarm-type-id
 
 ## Network Incident Correlated with Specific Network Topology and the Network Service
 
-In this example, we show a network incident that are associated with the
-service-instance "optical-svc-A", the node 'D1', the network topology 'L2-topo'
-and the domain 'PTN'. The Probable Root Cause is also analysed.
+In this example, a single optical line fault is associated with the
+service-instance "optical-svc-A", node "example:D1" in network topology
+"example:L2-topo" (forming the composite key), and domain "ptn". The probable
+root cause is identified at the node level as "loss-of-signal", with the
+specific affected optical port identified in the resource list.
 
 ~~~~ json
 {::include-fold ./examples/ietf-incident.json}
