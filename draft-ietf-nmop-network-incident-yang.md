@@ -853,7 +853,7 @@ RPC. When an RPC is rejected, the server must return an rpc-error element in NET
 ({{?RFC8040}}, Section 7.1) for each failed incident-no in the input list (so
 that more than one error entry may be returned if multiple incidents fail
 validation). Each error entry carries the incident-rpc-error structure (defined
-via rc:yang-data in Section 8) inside the NETCONF error-info element or the
+via sx:structure in Section 8) inside the NETCONF error-info element or the
 RESTCONF error-info object, identifying the specific incident-no and error-reason.
 
 The tree diagram {{!RFC8340}} for structures is defined as follows:
