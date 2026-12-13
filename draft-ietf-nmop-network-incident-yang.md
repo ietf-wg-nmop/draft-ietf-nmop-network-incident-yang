@@ -915,7 +915,7 @@ and uses types defined in {{?RFC9376}}, {{?RFC1136}}, {{?RFC6373}}, {{?RFC8348}}
 {{?RFC8641}}, {{?I-D.ietf-netconf-notif-envelope}}.
 
 ~~~~
-<CODE BEGINS> file "ietf-incident@2026-07-30.yang"
+<CODE BEGINS> file "ietf-incident@2026-12-12.yang"
 {::include ./yang/ietf-incident.yang}
 <CODE ENDS>
 ~~~~
