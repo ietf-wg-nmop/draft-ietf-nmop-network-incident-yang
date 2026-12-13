@@ -2977,8 +2977,8 @@ A.3.  JSON Example on Incident Notifications
        "sources": {
          "source": [
            {
-             "node-ref": "router-core-01",
-             "network-ref": "backbone-east",
+             "node-ref": "urn:example:node:router-core-01",
+             "network-ref": "urn:example:network:backbone-east",
              "resource": [
                {
                  "name": "GigabitEthernet0/0/1"
