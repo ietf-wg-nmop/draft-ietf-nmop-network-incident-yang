@@ -2231,6 +2231,11 @@ alarm-list/alarm[al:resource = current()/../resource][al:alarm-type-\
   notifications:
     +---n incident-notification
        +--ro incident-no           incident-ref
+       +--ro raise-time?           yang:date-and-time
+       +--ro occur-time            yang:date-and-time
+       +--ro clear-time?           yang:date-and-time
+       +--ro ack-time?             yang:date-and-time
+       +--ro last-updated?         yang:date-and-time
        +--ro name?                 string
        +--ro type?                 identityref
        +--ro incident-qualifier?   string
@@ -2243,15 +2248,15 @@ alarm-list/alarm[al:resource = current()/../resource][al:alarm-type-\
        +--ro detail?               string
        +--ro resolve-advice?       string
        +--ro sources
-       |  +--ro source* [node-ref]
-       |     +--ro node-ref       leafref
-       |     +--ro network-ref?   leafref
+       |  +--ro source* [network-ref node-ref]
+       |     +--ro node-ref       -&gt; /nw:networks/network[nw:network-id=current()/../network-ref]/node/node-id
+       |     +--ro network-ref    -&gt; /nw:networks/network/network-id
        |     +--ro resource* [name]
        |        +--ro name    al:resource
        +--ro probable-causes
-       |  +--ro probable-cause* [node-ref cause-name]
-       |     +--ro node-ref       leafref
-       |     +--ro network-ref?   leafref
+       |  +--ro probable-cause* [network-ref node-ref cause-name]
+       |     +--ro node-ref       -&gt; /nw:networks/network[nw:network-id=current()/../network-ref]/node/node-id
+       |     +--ro network-ref    -&gt; /nw:networks/network/network-id
        |     +--ro resource* [name]
        |     |  +--ro name          al:resource
        |     |  +--ro cause-name?   identityref
@@ -2260,31 +2265,30 @@ alarm-list/alarm[al:resource = current()/../resource][al:alarm-type-\
        |     +--ro detail?        string
        +--ro probable-events
        |  +--ro probable-event* [type event-id]
-       |     +--ro type        leafref
-       |     +--ro event-id    leafref
+       |     +--ro type        -&gt; ../../../events/event/type
+       |     +--ro event-id    -&gt; ../../../events/event[type = current()/../type]/event-id
        +--ro events
-       |  +--ro event* [type event-id]
-       |     +--ro type                  identityref
-       |     +--ro event-id              string
-       |     +--ro (event-type-info)?
-       |        +--:(alarm)
-       |        |  +--ro alarm
-       |        |     +--ro resource?               leafref
-       |        |     +--ro alarm-type-id?          leafref
-       |        |     +--ro alarm-type-qualifier?   leafref
-       |        +--:(metric)
-       |        |  +--ro metric
-       |        |     +--ro resource?          al:resource
-       |        |     +--ro metric-name?       string
-       |        |     +--ro threshold-value?   decimal64
-       |        |     +--ro observed-value?    decimal64
-       |        +--:(notification)
-       |           +--ro notification
-       |              +--ro event-time?        yang:date-and-time
-       |              +--ro hostname?          inet:host
-       |              +--ro sequence-number?   yang:counter32
-       |              +--ro contents?          &lt;anydata&gt;
-       +--ro time?                 yang:date-and-time
+          +--ro event* [type event-id]
+             +--ro type                  identityref
+             +--ro event-id              string
+             +--ro (event-type-info)?
+                +--:(alarm)
+                |  +--ro alarm
+                |     +--ro resource?               -&gt; /al:alarms/alarm-list/alarm/resource
+                |     +--ro alarm-type-id?          -&gt; /al:alarms/alarm-list/alarm[al:resource = current()/../resource]/alarm-type-id
+                |     +--ro alarm-type-qualifier?   -&gt; /al:alarms/alarm-list/alarm[al:resource = current()/../resource][al:alarm-type-id = current()/../alarm-type-id]/al:alarm-type-qualifier
+                +--:(metric)
+                |  +--ro metric
+                |     +--ro resource?          al:resource
+                |     +--ro metric-name?       string
+                |     +--ro threshold-value?   decimal64
+                |     +--ro observed-value?    decimal64
+                +--:(notification)
+                   +--ro notification
+                      +--ro event-time?        yang:date-and-time
+                      +--ro hostname?          inet:host
+                      +--ro sequence-number?   yang:counter32
+                      +--ro contents?          &lt;anydata&gt;
 </pre><a href="#section-7.2-1" class="pilcrow">¶</a>
 </div>
 <p id="section-7.2-2">A general notification, "incident-notification", is provided here.
