@@ -1116,7 +1116,8 @@ Table of Contents
 
    This module imports types from [RFC9911], [RFC8632], [RFC8345],
    [RFC8791] and uses types defined in [RFC8632], [RFC5277], [RFC9940],
-   [RFC9375], [RFC8639], [RFC8641], [I-D.ietf-netconf-notif-envelope].
+   [RFC9375], [RFC8639], [RFC8641], [RFC2863],
+   [I-D.ietf-netconf-notif-envelope].
 
    <CODE BEGINS> file "ietf-incident@2026-12-12.yang"
    module ietf-incident {
@@ -2698,6 +2699,10 @@ Informative References
               Internet-Draft, draft-mackey-nmop-kg-for-netops-04, 7
               April 2026, <https://datatracker.ietf.org/doc/html/draft-
               mackey-nmop-kg-for-netops-04>.
+
+   [RFC2863]  McCloghrie, K. and F. Kastenholz, "The Interfaces Group
+              MIB", RFC 2863, DOI 10.17487/RFC2863, June 2000,
+              <https://www.rfc-editor.org/rfc/rfc2863>.
 
    [RFC4252]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
               Authentication Protocol", RFC 4252, DOI 10.17487/RFC4252,
