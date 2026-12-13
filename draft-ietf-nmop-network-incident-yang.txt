@@ -1066,7 +1066,7 @@ Table of Contents
    each failed incident-no in the input list (so that more than one
    error entry may be returned if multiple incidents fail validation).
    Each error entry carries the incident-rpc-error structure (defined
-   via rc:yang-data in Section 8) inside the NETCONF error-info element
+   via sx:structure in Section 8) inside the NETCONF error-info element
    or the RESTCONF error-info object, identifying the specific incident-
    no and error-reason.
 
