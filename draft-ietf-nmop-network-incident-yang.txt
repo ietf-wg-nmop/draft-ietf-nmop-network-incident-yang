@@ -1124,7 +1124,7 @@ Table of Contents
    [RFC8348], [RFC8632], [RFC5277], [RFC9940], [RFC9375], [RFC8639],
    [RFC8641], [I-D.ietf-netconf-notif-envelope].
 
-   <CODE BEGINS> file "ietf-incident@2026-07-30.yang"
+   <CODE BEGINS> file "ietf-incident@2026-12-12.yang"
    module ietf-incident {
      yang-version 1.1;
      namespace "urn:ietf:params:xml:ns:yang:ietf-incident";
