@@ -5,13 +5,13 @@
 NMOP Working Group                                                 T. Hu
 Internet-Draft                                                      CMCC
 Intended status: Standards Track                         L. M. Contreras
-Expires: 15 June 2027                                         Telefonica
+Expires: 16 June 2027                                         Telefonica
                                                                    Q. Wu
                                                                   Huawei
                                                                 N. Davis
                                                                    Ciena
                                                                  C. Feng
-                                                        12 December 2026
+                                                        13 December 2026
 
 
            A YANG Data Model for Network Incident Management
@@ -40,7 +40,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 15 June 2027.
+   This Internet-Draft will expire on 16 June 2027.
 
 Copyright Notice
 
@@ -789,17 +789,17 @@ Table of Contents
            +--ro detail?               string
            +--ro resolve-advice?       string
            +--ro sources
-           |  +--ro source* [node-ref]
+           |  +--ro source* [network-ref node-ref]
            |     +--ro node-ref       -> /nw:networks/network[nw:\
                        network-id=current()/../network-ref]/node/node-id
-           |     +--ro network-ref?   -> /nw:networks/network/network-id
+           |     +--ro network-ref    -> /nw:networks/network/network-id
            |     +--ro resource* [name]
            |        +--ro name    al:resource
            +--ro probable-causes
-           |  +--ro probable-cause* [node-ref cause-name]
+           |  +--ro probable-cause* [network-ref node-ref cause-name]
            |     +--ro node-ref       -> /nw:networks/network[nw:\
                        network-id=current()/../network-ref]/node/node-id
-           |     +--ro network-ref?   -> /nw:networks/network/network-id
+           |     +--ro network-ref    -> /nw:networks/network/network-id
            |     +--ro resource* [name]
            |     |  +--ro name          al:resource
            |     |  +--ro cause-name?   identityref
@@ -836,7 +836,7 @@ Table of Contents
            |              +--ro event-time?        yang:date-and-time
            |              +--ro hostname?          inet:host
            |              +--ro sequence-number?   yang:counter32
-           |              +--ro contents?           <anydata>
+           |              +--ro contents?          <anydata>
            +--ro raise-time?           yang:date-and-time
            +--ro occur-time            yang:date-and-time
            +--ro clear-time?           yang:date-and-time
@@ -857,6 +857,11 @@ Table of Contents
      notifications:
        +---n incident-notification
           +--ro incident-no           incident-ref
+          +--ro raise-time?           yang:date-and-time
+          +--ro occur-time            yang:date-and-time
+          +--ro clear-time?           yang:date-and-time
+          +--ro ack-time?             yang:date-and-time
+          +--ro last-updated?         yang:date-and-time
           +--ro name?                 string
           +--ro type?                 identityref
           +--ro incident-qualifier?   string
@@ -869,17 +874,17 @@ Table of Contents
           +--ro detail?               string
           +--ro resolve-advice?       string
           +--ro sources
-          |  +--ro source* [node-ref]
+          |  +--ro source* [network-ref node-ref]
           |     +--ro node-ref       -> /nw:networks/network[nw:network\
                               -id=current()/../network-ref]/node/node-id
-          |     +--ro network-ref?   -> /nw:networks/network/network-id
+          |     +--ro network-ref    -> /nw:networks/network/network-id
           |     +--ro resource* [name]
           |        +--ro name    al:resource
           +--ro probable-causes
-          |  +--ro probable-cause* [node-ref cause-name]
+          |  +--ro probable-cause* [network-ref node-ref cause-name]
           |     +--ro node-ref       -> /nw:networks/network[nw:network\
                               -id=current()/../network-ref]/node/node-id
-          |     +--ro network-ref?   -> /nw:networks/network/network-id
+          |     +--ro network-ref    -> /nw:networks/network/network-id
           |     +--ro resource* [name]
           |     |  +--ro name          al:resource
           |     |  +--ro cause-name?   identityref
@@ -892,32 +897,31 @@ Table of Contents
           |     +--ro event-id    -> ../../../events/event[type = \
                                              current()/../type]/event-id
           +--ro events
-          |  +--ro event* [type event-id]
-          |     +--ro type                  identityref
-          |     +--ro event-id              string
-          |     +--ro (event-type-info)?
-          |        +--:(alarm)
-          |        |  +--ro alarm
-          |        |     +--ro resource?               -> /al:alarms/\
+             +--ro event* [type event-id]
+                +--ro type                  identityref
+                +--ro event-id              string
+                +--ro (event-type-info)?
+                   +--:(alarm)
+                   |  +--ro alarm
+                   |     +--ro resource?               -> /al:alarms/\
                                                alarm-list/alarm/resource
-          |        |     +--ro alarm-type-id?          -> /al:alarms/\
+                   |     +--ro alarm-type-id?          -> /al:alarms/\
      alarm-list/alarm[al:resource = current()/../resource]/alarm-type-id
-          |        |     +--ro alarm-type-qualifier?   -> /al:alarms/\
+                   |     +--ro alarm-type-qualifier?   -> /al:alarms/\
    alarm-list/alarm[al:resource = current()/../resource][al:alarm-type-\
                 id = current()/../alarm-type-id]/al:alarm-type-qualifier
-          |        +--:(metric)
-          |        |  +--ro metric
-          |        |     +--ro resource?          al:resource
-          |        |     +--ro metric-name?       string
-          |        |     +--ro threshold-value?   decimal64
-          |        |     +--ro observed-value?    decimal64
-          |        +--:(notification)
-          |           +--ro notification
-          |              +--ro event-time?        yang:date-and-time
-          |              +--ro hostname?          inet:host
-          |              +--ro sequence-number?   yang:counter32
-          |              +--ro contents?          <anydata>
-          +--ro time?                 yang:date-and-time
+                   +--:(metric)
+                   |  +--ro metric
+                   |     +--ro resource?          al:resource
+                   |     +--ro metric-name?       string
+                   |     +--ro threshold-value?   decimal64
+                   |     +--ro observed-value?    decimal64
+                   +--:(notification)
+                      +--ro notification
+                         +--ro event-time?        yang:date-and-time
+                         +--ro hostname?          inet:host
+                         +--ro sequence-number?   yang:counter32
+                         +--ro contents?          <anydata>
 
                     Figure 5: Incident YANG Tree Diagram
 
