@@ -628,11 +628,6 @@ after determining the impact is not trivial.
 
 ## Identifying the Incident Instance
 
-An 'incident-no' is used as an identifier of an incident instance, if
-an incident instance is identified, a new 'incident-no' is created.
-The 'incident-no' must be unique in the whole Incident Management
-System/server.
-
 An incident-no identifies a specific incident instance. Whenever a new
 incident instance is detected — including when a previously cleared
 incident (status = cleared) with the same (name, type, incident-qualifier)
